@@ -1,0 +1,14 @@
+{
+  "name": "app-electron",
+  "version": "1.0.0",
+  "main": "src/main/main.js",
+  "scripts": {
+  "start": "electron ."
+  },
+  "author": "Olavo Gonçalves Moreira",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "electron": "^42.2.0"
+  }
+}
