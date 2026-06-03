@@ -1,7 +1,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
-    loadTarefas: () => ipcRenderer.invoke('tarefas-load'),
-    saveTarefas: (tarefas) => ipcRenderer.invoke('tarefas-save', tarefas),
-    obterInfoSistema: () => ipcRenderer.invoke('sistema-info')
+    loadTask: () => ipcRenderer.invoke('task-load'),
+    saveTask: (task) => ipcRenderer.invoke('task-save', task),
+    getInfoSystem: () => ipcRenderer.invoke('system-info')
 });

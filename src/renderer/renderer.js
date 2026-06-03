@@ -1,61 +1,61 @@
-const campo = document.getElementById('campo-tarefa');
-const btnAdicionar = document.getElementById('btn-adicionar');
-const lista = document.getElementById('lista-tarefas');
+const input = document.getElementById('task-input');
+const addBtn = document.getElementById('add-btn');
+const list = document.getElementById('task-list');
 
-let tarefas = [];
+let tasks = [];
 
 function render() {
-    lista.innerHTML = '';
+    list.innerHTML = '';
 
-    tarefas.forEach((tarefa, index) => {
+    tasks.forEach((task, index) => {
         const li = document.createElement('li');
-        li.textContent = tarefa.texto; 
+        li.textContent = task.text; 
 
-        if (tarefa.concluida) {
-            li.classList.toggle('concluida');
+        if (task.completed) {
+            li.classList.toggle('completed');
         };
 
         li.addEventListener('click', () => {
-            tarefas[index].concluida = !tarefas[index].concluida;
+            tasks[index].completed = !tasks[index].completed;
             save();
         });
 
-        const btnExcluir = document.createElement('button');
-        btnExcluir.textContent = 'Excluir';
-        btnExcluir.addEventListener('click', (event) => {
+        const btnDelete = document.createElement('button');
+        btnDelete.textContent = 'Delete';
+        btnDelete.addEventListener('click', (event) => {
             event.stopPropagation();
-            tarefas.splice(index, 1);
+            tasks.splice(index, 1);
             save();    
         });
 
-        li.appendChild(btnExcluir);
-        lista.appendChild(li);
+        li.appendChild(btnDelete);
+        list.appendChild(li);
     });
 };
 
 async function save() {
-    await window.electronAPI.saveTarefas(tarefas);
+    await window.electronAPI.saveTask(tasks);
     render();
 };
 
-function adicionarTarefa() {
-    const texto = campo.value.trim();
+function addTask() {
+    const text = input.value.trim();
 
-    if (texto === '') return;
+    if (text === '') return;
 
-    tarefas.push({ texto, concluida: false });
-    campo.value = '';
+    tasks.push({ text, completed: false });
+    input.value = '';
     save();
 };
 
-btnAdicionar.addEventListener('click', adicionarTarefa);
+addBtn.addEventListener('click', addTask);
 
-campo.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') adicionarTarefa();
+input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') addTask();
 });
 
 window.addEventListener('DOMContentLoaded', async () => {
-    tarefas = await window.electronAPI.loadTarefas();
+    tasks = await window.electronAPI.loadTask();
     render();
 });
 

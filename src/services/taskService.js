@@ -2,7 +2,7 @@ const { app } = require('electron');
 const { join } = require('path');
 const fs = require('fs');
 
-const path = join(app.getPath('userData'), 'tarefas.json');
+const path = join(app.getPath('userData'), 'task.json');
 
 function load() {
     try {
@@ -12,8 +12,8 @@ function load() {
     }
 }
 
-function save(tarefas) {
-    fs.writeFileSync(path, JSON.stringify(tarefas, null, 2), 'utf-8');
+function save(task) {
+    fs.writeFileSync(path, JSON.stringify(task, null, 2), 'utf-8');
 }
 
 module.exports = { load, save };

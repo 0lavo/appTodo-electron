@@ -1,10 +1,10 @@
 const { ipcMain } = require('electron');
 const os = require('os');
 
-function registerSistemaIpc() {
-    ipcMain.handle('sistema-info', () => {
+function registerSystemIpc() {
+    ipcMain.handle('system-info', () => {
         return {
-            plataform: os.platform(),
+            platform: os.platform(),
             arch: os.arch(),
             cpu: os.cpus().length,
             totalMem: os.totalmem(),
@@ -13,4 +13,4 @@ function registerSistemaIpc() {
     });
 }
 
-module.exports = { registerSistemaIpc };
+module.exports = { registerSystemIpc };

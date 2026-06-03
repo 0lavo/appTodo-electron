@@ -1,7 +1,7 @@
 const {app, BrowserWindow } = require('electron');
 const { join } = require('path');
-const { registerTarefasIpc } = require('../ipc/tarefas.ipc');
-const { registerSistemaIpc } = require('../ipc/sistema.ipc');
+const { registerTaskIpc } = require('../ipc/task.ipc');
+const { registerSystemIpc } = require('../ipc/system.ipc');
 
 function createWindow() {
     const win = new BrowserWindow({
@@ -18,8 +18,8 @@ function createWindow() {
 
 
 app.whenReady().then(() => {
-    registerTarefasIpc();
-    registerSistemaIpc();
+    registerTaskIpc();
+    registerSystemIpc();
     createWindow();
 });
 
